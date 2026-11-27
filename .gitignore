@@ -49,3 +49,6 @@ app.*.map.json
 android/key.properties
 scripts/backup.log
 releases/
+
+# Rendered by tool/store_screens_test.dart; the chosen ones are copied to store/screenshots/
+store-assets/

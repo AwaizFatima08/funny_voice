@@ -20,7 +20,13 @@ ThemeData giggleTheme() {
   final base = ThemeData(colorScheme: scheme, useMaterial3: true);
   return base.copyWith(
     scaffoldBackgroundColor: GiggleColors.night,
-    textTheme: base.textTheme.apply(bodyColor: Colors.white, displayColor: Colors.white),
+    // Emoji fallback by name: harmless on phones (they use the system emoji font), and lets
+    // tool/store_screens_test.dart draw the status emoji.
+    textTheme: base.textTheme.apply(
+      bodyColor: Colors.white,
+      displayColor: Colors.white,
+      fontFamilyFallback: const ['NotoColorEmoji'],
+    ),
     snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
   );
 }

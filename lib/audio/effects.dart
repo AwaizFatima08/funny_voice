@@ -27,26 +27,10 @@ enum VoiceEffect {
   final int color;
   final String emoji;
 
-  /// Character art, or null where the effect has none yet.
-  String? get image => _images[this];
+  /// Character art: an optimised copy of the approved homidev cut-out (assets/characters/,
+  /// assets/ASSET-REGISTER.md), made by tool/make_app_art.sh. Null would fall back to [emoji].
+  String? get image => 'assets/app/$name.webp';
 }
-
-// Approved homidev art (assets/ASSET-REGISTER.md). The emoji remain as accessible fallbacks.
-const _art = 'assets/images';
-const Map<VoiceEffect, String> _images = {
-  VoiceEffect.chipmunk: '$_art/20261115-2347-funny-voice-encoder-image-02_raw.png',
-  VoiceEffect.helium: '$_art/20261116-0014-funny-voice-encoder-image-01_raw.png',
-  VoiceEffect.giant: '$_art/20261116-0113-funny-voice-encoder-image-02_raw.png',
-  VoiceEffect.monster: '$_art/20261115-2358-funny-voice-encoder-image-01_raw.png',
-  VoiceEffect.robot: '$_art/20261115-2358-funny-voice-encoder-image-02_raw.png',
-  VoiceEffect.alien: '$_art/20261116-0037-funny-voice-encoder-image-01_raw.png',
-  VoiceEffect.cave: '$_art/20261115-2358-funny-voice-encoder-image-05_raw.png',
-  VoiceEffect.underwater: '$_art/20261115-2358-funny-voice-encoder-image-03_raw.png',
-  VoiceEffect.radio: '$_art/20261116-0014-funny-voice-encoder-image-02_raw.png',
-  VoiceEffect.ghost: '$_art/20261116-0014-funny-voice-encoder-image-03_raw.png',
-  VoiceEffect.fast: '$_art/20261116-0014-funny-voice-encoder-image-04_raw.png',
-  VoiceEffect.slow: '$_art/20261116-0014-funny-voice-encoder-image-05_raw.png',
-};
 
 /// Turns a recorded WAV into the [effect]'s WAV. Pure and synchronous, so it can run
 /// in a background isolate.

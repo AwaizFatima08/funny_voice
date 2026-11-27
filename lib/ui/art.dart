@@ -1,2 +1,2 @@
-/// Home header art (approved homidev image, see assets/ASSET-REGISTER.md).
-const heroArt = 'assets/images/20261115-2347-funny-voice-encoder-image-01_raw.png';
+/// Home header mascot (approved homidev cut-out, optimised by tool/make_app_art.sh).
+const heroArt = 'assets/app/mascot.webp';

@@ -88,15 +88,7 @@ class _Header extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 4, 0),
       child: Row(
         children: [
-          ClipOval(
-            child: Image.asset(
-              heroArt,
-              width: 52,
-              height: 52,
-              fit: BoxFit.cover,
-              cacheWidth: 160,
-            ),
-          ),
+          Image.asset(heroArt, width: 60, height: 60, fit: BoxFit.contain, cacheWidth: 180),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -142,7 +134,7 @@ class _Menu extends ConsumerWidget {
             showAboutDialog(
               context: context,
               applicationName: 'Giggle Voice',
-              applicationVersion: '1.0.0',
+              applicationVersion: '1.0.1',
               applicationLegalese:
                   '© 2026 HomiLabs\n\nYour voice is changed on your phone and never uploaded. '
                   'Ads are by Google AdMob.',
@@ -428,18 +420,14 @@ class _EffectCard extends StatelessWidget {
                   Expanded(
                     child: AspectRatio(
                       aspectRatio: 1,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: color.withValues(alpha: 0.35),
-                        ),
-                        child: ClipOval(
-                          child: image != null
-                              ? Image.asset(image, fit: BoxFit.cover, cacheWidth: 320)
-                              : Center(
-                                  child: Text(effect.emoji, style: const TextStyle(fontSize: 38)),
-                                ),
-                        ),
+                      child: _CharacterDisc(
+                        color: color,
+                        glow: selected,
+                        child: image != null
+                            ? Image.asset(image, fit: BoxFit.contain, cacheWidth: 256)
+                            : Center(
+                                child: Text(effect.emoji, style: const TextStyle(fontSize: 38)),
+                              ),
                       ),
                     ),
                   ),
@@ -462,6 +450,49 @@ class _EffectCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// A glossy gradient disc in the effect's colour with the character standing on it; the
+/// character may overlap the rim a little, which keeps the grid lively.
+class _CharacterDisc extends StatelessWidget {
+  const _CharacterDisc({required this.color, required this.glow, required this.child});
+
+  final Color color;
+  final bool glow;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final light = Color.lerp(color, Colors.white, 0.45)!;
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        FractionallySizedBox(
+          widthFactor: 0.88,
+          heightFactor: 0.88,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                center: const Alignment(-0.3, -0.4),
+                radius: 0.9,
+                colors: [light, color, Color.lerp(color, Colors.black, 0.35)!],
+                stops: const [0, 0.55, 1],
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: color.withValues(alpha: glow ? 0.75 : 0.35),
+                  blurRadius: glow ? 18 : 8,
+                  spreadRadius: glow ? 2 : 0,
+                ),
+              ],
+            ),
+          ),
+        ),
+        Padding(padding: const EdgeInsets.all(2), child: child),
+      ],
     );
   }
 }

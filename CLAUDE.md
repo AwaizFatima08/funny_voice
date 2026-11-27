@@ -17,7 +17,14 @@ Voice". General audience (13+), Homi's choice 15 Nov 2026. Started 15 Nov 2026.
 - Effects: pure Dart DSP in `lib/audio/` (WSOLA pitch shift, biquads, Freeverb-style reverb, echo, ring mod…),
   rendered in a background isolate and cached per recording. Nothing leaves the phone; no INTERNET use except ads.
 - Near-silent recordings are refused (peak < 0.01) and normalise gain is capped at 30x, so hiss is never blown up.
-- Graphics: Z-Image on homidev (asset pipeline, see ~/.claude/homidev.md); all voices but Reverse have approved character art.
+- Graphics (v1.0.1, 27 Nov 2026): approved homidev cut-outs (`icon-cutout-basic`) for all 13 voices + the mascot in
+  `assets/characters/`, launcher icon in `assets/icons/` (all in `assets/ASSET-REGISTER.md`). The app ships only the
+  optimised copies in `assets/app/` (384 px WebP, ~280 KB), made by `bash tool/make_app_art.sh`; the 1024 px
+  originals and the superseded 1.0.0 art in `assets/images/` are source files, not bundled (Homi's choice), so
+  `release-check.sh` reports them as "not declared": that FAIL is expected here; any other FAIL is real.
+- Store art: `bash tool/make_feature_graphic.sh` (feature graphic from the cut-outs); captioned screenshots rendered by
+  `flutter test tool/store_screens_test.dart` (fake mic/player, writes `store-assets/`, copy the chosen ones to
+  `store/screenshots/`). No phone or emulator needed.
 
 ## Ads
 AdMob homilabs.smc@gmail.com: app `~1712106601`, `gigglevoice_home_banner`, `gigglevoice_break_interstitial`
