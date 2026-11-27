@@ -32,9 +32,15 @@ phone and are not collected.
   homilabs.org/app-ads.txt and the Play listing's website are all correct; AdMob's crawler needs time. Re-check in
   AdMob → Apps → Giggle Voice → App settings → App verification after a day.
 
-## 1.0.1 (2), built 27 Nov 2026 (not uploaded yet)
+## 1.0.1 (2), sent for review 27 Nov 2026
 - `releases/v1.0.1-2/gigglevoice-1.0.1-2.aab` (46 MB, same upload key) + symbols zip. New character art, mascot and
   launcher icon. Store assets to upload with it: `store/play-icon-512.png`, `store/feature-graphic.png`,
   `store/screenshots/01-home.png` … `04-ghost.png` (captioned; all AI art, so label them as AI-generated again).
 - Release notes: "New look! Fresh character art for all 13 voices, including a cheeky parrot for Reverse, a new
   app icon and a friendlier home screen."
+- 27 Nov 2026: store listing updated in Chrome (new icon, feature graphic, 4 captioned screenshots, all labelled
+  AI-generated; uploaded as gv101-*.png); Homi uploaded the AAB; release 2 "Ready to release" (10.5 MB new install,
+  -11.4 MB vs 1.0.0; 1.66 MB update; no devices lost; old bundle not included). 4 changes sent for review, managed
+  publishing off, so it goes live on approval.
+- Play recommendations on 1.0.0 to handle in a later update: edge-to-edge display, deprecated edge-to-edge APIs,
+  R8 optimisation.

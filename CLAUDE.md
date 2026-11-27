@@ -43,7 +43,7 @@ Oppo CPH2743 and Tab S9 FE are registered test devices.
   Its mic records silence, so real voice checks need a phone.
 
 ## Play
-1.0.0 (1) live on Google Play since 17 Nov 2026 (Play app id 4973267646670436066); store linked in AdMob, website
+1.0.0 (1) live on Google Play since 17 Nov 2026; 1.0.1 (2) (new art) sent for review 27 Nov 2026 (Play app id 4973267646670436066); store linked in AdMob, website
 card links to Play. Details and all declarations: `docs/play-store.md`. Bump `version:` in pubspec before every new
 upload.
 
